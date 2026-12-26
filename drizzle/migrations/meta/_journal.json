@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798292473651,
+      "tag": "0000_marketplace_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798292541409,
+      "tag": "0001_marketplace_extras",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798292624534,
+      "tag": "0002_admin_invites",
+      "breakpoints": true
+    }
+  ]
+}
