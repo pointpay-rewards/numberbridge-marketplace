@@ -16,6 +16,9 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedAtivacoesRouteImport } from './routes/_authenticated/ativacoes'
 import { Route as AuthenticatedCarteiraRouteImport } from './routes/_authenticated/carteira'
 import { Route as AuthenticatedComprarRouteImport } from './routes/_authenticated/comprar'
+import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
+import { Route as AuthenticatedNotificacoesRouteImport } from './routes/_authenticated/notificacoes'
+import { Route as AuthenticatedSuporteRouteImport } from './routes/_authenticated/suporte'
 import { Route as ApiPublicProviderWebhookAdapterRouteImport } from './routes/api/public/provider-webhook.$adapter'
 
 const IndexRoute = IndexRouteImport.update({
@@ -52,6 +55,22 @@ const AuthenticatedComprarRoute = AuthenticatedComprarRouteImport.update({
   path: '/comprar',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedNotificacoesRoute =
+  AuthenticatedNotificacoesRouteImport.update({
+    id: '/notificacoes',
+    path: '/notificacoes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSuporteRoute = AuthenticatedSuporteRouteImport.update({
+  id: '/suporte',
+  path: '/suporte',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiPublicProviderWebhookAdapterRoute =
   ApiPublicProviderWebhookAdapterRouteImport.update({
     id: '/api/public/provider-webhook/$adapter',
@@ -66,6 +85,9 @@ export interface FileRoutesByFullPath {
   '/ativacoes': typeof AuthenticatedAtivacoesRoute
   '/carteira': typeof AuthenticatedCarteiraRoute
   '/comprar': typeof AuthenticatedComprarRoute
+  '/conta': typeof AuthenticatedContaRoute
+  '/notificacoes': typeof AuthenticatedNotificacoesRoute
+  '/suporte': typeof AuthenticatedSuporteRoute
   '/api/public/provider-webhook/$adapter': typeof ApiPublicProviderWebhookAdapterRoute
 }
 export interface FileRoutesByTo {
@@ -75,6 +97,9 @@ export interface FileRoutesByTo {
   '/ativacoes': typeof AuthenticatedAtivacoesRoute
   '/carteira': typeof AuthenticatedCarteiraRoute
   '/comprar': typeof AuthenticatedComprarRoute
+  '/conta': typeof AuthenticatedContaRoute
+  '/notificacoes': typeof AuthenticatedNotificacoesRoute
+  '/suporte': typeof AuthenticatedSuporteRoute
   '/api/public/provider-webhook/$adapter': typeof ApiPublicProviderWebhookAdapterRoute
 }
 export interface FileRoutesById {
@@ -86,6 +111,9 @@ export interface FileRoutesById {
   '/_authenticated/ativacoes': typeof AuthenticatedAtivacoesRoute
   '/_authenticated/carteira': typeof AuthenticatedCarteiraRoute
   '/_authenticated/comprar': typeof AuthenticatedComprarRoute
+  '/_authenticated/conta': typeof AuthenticatedContaRoute
+  '/_authenticated/notificacoes': typeof AuthenticatedNotificacoesRoute
+  '/_authenticated/suporte': typeof AuthenticatedSuporteRoute
   '/api/public/provider-webhook/$adapter': typeof ApiPublicProviderWebhookAdapterRoute
 }
 export interface FileRouteTypes {
@@ -97,6 +125,9 @@ export interface FileRouteTypes {
     | '/ativacoes'
     | '/carteira'
     | '/comprar'
+    | '/conta'
+    | '/notificacoes'
+    | '/suporte'
     | '/api/public/provider-webhook/$adapter'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -106,6 +137,9 @@ export interface FileRouteTypes {
     | '/ativacoes'
     | '/carteira'
     | '/comprar'
+    | '/conta'
+    | '/notificacoes'
+    | '/suporte'
     | '/api/public/provider-webhook/$adapter'
   id:
     | '__root__'
@@ -116,6 +150,9 @@ export interface FileRouteTypes {
     | '/_authenticated/ativacoes'
     | '/_authenticated/carteira'
     | '/_authenticated/comprar'
+    | '/_authenticated/conta'
+    | '/_authenticated/notificacoes'
+    | '/_authenticated/suporte'
     | '/api/public/provider-webhook/$adapter'
   fileRoutesById: FileRoutesById
 }
@@ -178,6 +215,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedComprarRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/conta': {
+      id: '/_authenticated/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof AuthenticatedContaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/notificacoes': {
+      id: '/_authenticated/notificacoes'
+      path: '/notificacoes'
+      fullPath: '/notificacoes'
+      preLoaderRoute: typeof AuthenticatedNotificacoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/suporte': {
+      id: '/_authenticated/suporte'
+      path: '/suporte'
+      fullPath: '/suporte'
+      preLoaderRoute: typeof AuthenticatedSuporteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/provider-webhook/$adapter': {
       id: '/api/public/provider-webhook/$adapter'
       path: '/api/public/provider-webhook/$adapter'
@@ -192,12 +250,18 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAtivacoesRoute: typeof AuthenticatedAtivacoesRoute
   AuthenticatedCarteiraRoute: typeof AuthenticatedCarteiraRoute
   AuthenticatedComprarRoute: typeof AuthenticatedComprarRoute
+  AuthenticatedContaRoute: typeof AuthenticatedContaRoute
+  AuthenticatedNotificacoesRoute: typeof AuthenticatedNotificacoesRoute
+  AuthenticatedSuporteRoute: typeof AuthenticatedSuporteRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAtivacoesRoute: AuthenticatedAtivacoesRoute,
   AuthenticatedCarteiraRoute: AuthenticatedCarteiraRoute,
   AuthenticatedComprarRoute: AuthenticatedComprarRoute,
+  AuthenticatedContaRoute: AuthenticatedContaRoute,
+  AuthenticatedNotificacoesRoute: AuthenticatedNotificacoesRoute,
+  AuthenticatedSuporteRoute: AuthenticatedSuporteRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
