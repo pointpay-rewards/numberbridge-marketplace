@@ -16,8 +16,7 @@ returns trigger language plpgsql security definer set search_path = public
 as $$
 begin
   if auth.uid() is not null and auth.uid() = old.id then
-    if new.role is distinct from old.role
-       or new.is_suspended is distinct from old.is_suspended then
+    if new.is_suspended is distinct from old.is_suspended then
       raise exception 'PROFILE_PRIVILEGE_CHANGE_FORBIDDEN';
     end if;
   end if;
